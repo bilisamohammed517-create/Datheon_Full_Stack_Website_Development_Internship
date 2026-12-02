@@ -1,0 +1,99 @@
+/* ===== Theme tokens (light / dark) ===== */
+:root {
+  --bg-primary: #fafafa; --bg-secondary: #ffffff; --bg-tertiary: #f1f5f9;
+  --text-primary: #0f172a; --text-secondary: #475569; --text-muted: #64748b;
+  --border-color: #e2e8f0; --border-hover: #cbd5e1;
+  --accent-primary: #0f172a; --accent-primary-text: #ffffff;
+  --accent-brand: #059669; --accent-brand-soft: rgba(5, 150, 105, 0.1);
+  --header-bg: rgba(250, 250, 250, 0.85);
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --card-shadow-hover: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.04);
+}
+html.dark {
+  --bg-primary: #09090b; --bg-secondary: #111113; --bg-tertiary: #18181b;
+  --text-primary: #f4f4f5; --text-secondary: #a1a1aa; --text-muted: #71717a;
+  --border-color: #27272a; --border-hover: #3f3f46;
+  --accent-primary: #f4f4f5; --accent-primary-text: #09090b;
+  --accent-brand: #10b981; --accent-brand-soft: rgba(16, 185, 129, 0.12);
+  --header-bg: rgba(9, 9, 11, 0.85);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 16px 32px -12px rgba(0, 0, 0, 0.7);
+  --grid-line: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary); color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease; overflow-x: hidden;
+}
+.font-mono-code { font-family: "JetBrains Mono", monospace; }
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+
+/* ===== Theme-aware utilities ===== */
+.surface-primary { background-color: var(--bg-primary); }
+.surface-card {
+  background-color: var(--bg-secondary); border: 1px solid var(--border-color); box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+.surface-card:hover { border-color: var(--border-hover); box-shadow: var(--card-shadow-hover); }
+.surface-subtle { background-color: var(--bg-tertiary); border: 1px solid var(--border-color); }
+.text-main { color: var(--text-primary); }
+.text-sub { color: var(--text-secondary); }
+.text-dim { color: var(--text-muted); }
+.border-theme { border-color: var(--border-color); }
+
+.btn-primary { background-color: var(--accent-primary); color: var(--accent-primary-text); transition: opacity 0.2s ease, transform 0.15s ease; }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-secondary {
+  background-color: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+.btn-secondary:hover { border-color: var(--border-hover); background-color: var(--bg-tertiary); transform: translateY(-1px); }
+.badge-brand { background-color: var(--accent-brand-soft); color: var(--accent-brand); border: 1px solid rgba(16, 185, 129, 0.22); }
+
+.glass-header {
+  background-color: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ===== Spinning atom animation ===== */
+@keyframes orbit-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes orbit-ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes pulse-core { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.12); opacity: 1; } }
+.atom-ring-1 { transform-origin: 160px 160px; animation: orbit-cw 18s linear infinite; }
+.atom-ring-2 { transform-origin: 160px 160px; animation: orbit-ccw 24s linear infinite; }
+.atom-ring-3 { transform-origin: 160px 160px; animation: orbit-cw 30s linear infinite; }
+.atom-core { transform-origin: 160px 160px; animation: pulse-core 4s ease-in-out infinite; }
+
+/* ===== Modals ===== */
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+}
+.modal-backdrop.active { opacity: 1; pointer-events: auto; }
+.modal-panel { transform: translateY(14px) scale(0.98); transition: transform 0.22s ease; }
+.modal-backdrop.active .modal-panel { transform: translateY(0) scale(1); }
+
+/* ===== Print: resume only ===== */
+@media print {
+  body * { visibility: hidden; }
+  #resume-printable, #resume-printable * { visibility: visible; }
+  #resume-printable {
+    position: fixed; left: 0; top: 0; width: 100%; background: #ffffff !important; color: #000000 !important;
+    padding: 24px !important; border: none !important; box-shadow: none !important;
+  }
+  .no-print { display: none !important; }
+}
+
+/* ===== Respect reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .atom-ring-1, .atom-ring-2, .atom-ring-3, .atom-core { animation: none; }
+  html { scroll-behavior: auto !important; }
+}
