@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="default">
+    <div class="container">
+      <h1>Weather App</h1>
+
+      <!-- Search box -->
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter a city name..." />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <!-- Loading spinner (hidden at first) -->
+      <div id="spinner" class="spinner hidden"></div>
+
+      <!-- Error message (hidden at first) -->
+      <p id="errorMessage" class="error hidden"></p>
+
+      <!-- Weather results (hidden until we get data) -->
+      <div id="weatherResult" class="hidden">
+        <div class="current">
+          <h2 id="cityName"></h2>
+          <img id="weatherIcon" src="" alt="weather icon" />
+          <p id="temperature" class="temp"></p>
+          <p id="description" class="description"></p>
+        </div>
+
+        <div class="details">
+          <div class="detail-box">
+            <p>Humidity</p>
+            <strong id="humidity"></strong>
+          </div>
+          <div class="detail-box">
+            <p>Wind Speed</p>
+            <strong id="wind"></strong>
+          </div>
+          <div class="detail-box">
+            <p>Pressure</p>
+            <strong id="pressure"></strong>
+          </div>
+        </div>
+
+        <h3>5-Day Forecast</h3>
+        <div id="forecast" class="forecast"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
